@@ -22,7 +22,7 @@
 
   /* Fixed colours for known categorical values (colour follows the entity, never its rank) */
   const VALUE_COLORS = {
-    'OUTCOME': { 'KILLED BY US': 'var(--good)', 'KILLED US': 'var(--bad)', 'TRADED KILLS': 'var(--series-4)', 'SPOTTED': 'var(--series-1)' },
+    'OUTCOME': { 'KILLED': 'var(--good)', 'KILLED US': 'var(--bad)', 'TRADED KILLS': 'var(--series-4)', 'SPOTTED': 'var(--series-1)' },
     'STRENGTH': { 'WEAK': '#9dc8f7', 'MEDIUM': '#519ced', 'STRONG': '#1b64be', 'OVERPOWERED': '#0e3d7e' },
     'NICKNAME': { 'UNCERTAIN': 'var(--series-4)' },
   };
@@ -59,7 +59,7 @@
     'STATISTIKA': 'Statistics', 'UKUPNA STATISTIKA': 'Overall statistics', 'GAME': 'Game number', 'STADIUM': 'Stadium',
     'HOME': 'Home team', 'AWAY': 'Away team', 'SCORE': 'Score', 'PLAYER': 'Player', 'DATE': 'Date', 'CLAN': 'Clan', 'PLAYERS': 'Players',
     'GOLOVI STATISTIKA': 'Goals per match distribution', 'POTS': 'Player of the season', 'KLUB': 'Club',
-    'OUTCOME': 'Infestation: what happened — killed by us, killed us, traded kills (both died) or only spotted',
+    'OUTCOME': 'Infestation: what happened — killed (we killed them), killed us, traded kills (both died) or only spotted',
     'STRENGTH': 'Infestation: how strong the opponent was — Weak (L, slab), Medium (S, srednje), Strong (J, jak), Overpowered (OP)',
     'LAST KNOWN POSITION': 'Infestation: map location where the player was met (LKP)',
     'LAST KNOWN RANK': 'Infestation: the player’s in-game rank / reputation (LKR)',

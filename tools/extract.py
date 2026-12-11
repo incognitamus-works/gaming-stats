@@ -217,7 +217,7 @@ def decode_infestation(tables):
             if killed and killed_us:
                 outcome = "Traded kills"
             elif killed:
-                outcome = "Killed by us"
+                outcome = "Killed"
             elif killed_us:
                 outcome = "Killed us"
             elif spotted:
