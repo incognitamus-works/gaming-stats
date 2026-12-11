@@ -1,0 +1,5 @@
+# the source spreadsheet stays private; site/data.js already holds its data
+*.xlsx
+~$*
+.claude/
+__pycache__/
