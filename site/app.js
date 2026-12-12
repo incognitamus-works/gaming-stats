@@ -420,16 +420,22 @@
     return `M${x},${y + h}v${-(h - r)}a${r},${r} 0 0 1 ${r},${-r}h${w - 2 * r}a${r},${r} 0 0 1 ${r},${r}v${h - r}z`;
   }
 
-  let redraws = [];
+  // Draw at the container's real width, and redraw whenever that width changes
+  // (window resize, rotating a phone, or a collapsed section being opened).
+  let redraws = []; // legacy: still reset by page renderers, no longer used
   function responsive(container, draw) {
-    const run = () => { container.innerHTML = ''; draw(container.clientWidth || 600); };
-    run(); redraws.push(run);
+    let lastW = container.clientWidth;
+    const run = () => { container.innerHTML = ''; draw(lastW || 600); };
+    run();
+    if (typeof ResizeObserver === 'undefined') return;
+    let t;
+    new ResizeObserver(() => {
+      const w = container.clientWidth;
+      if (!w || Math.abs(w - lastW) < 2) return;
+      clearTimeout(t);
+      t = setTimeout(() => { lastW = container.clientWidth; run(); }, lastW ? 120 : 0);
+    }).observe(container);
   }
-  let lastW = innerWidth;
-  addEventListener('resize', () => {
-    clearTimeout(responsive.t);
-    responsive.t = setTimeout(() => { if (innerWidth !== lastW) { lastW = innerWidth; redraws.forEach((f) => f()); } }, 150);
-  });
 
   /* Horizontal bar chart: items [{label, value, sub?}] */
   function hBar(container, items, opts = {}) {
